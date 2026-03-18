@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <audio id="a1" preload="auto">
+        <source src="audio3.mp3" type="audio/mp3">
+    </audio>
+
+    <button id="btnplay" onclick="play1()"> Play </button >
+    <button id="btnpause" onclick="pause1()"> Pause </button>
+    <button id="btnmute" onclick="mute1()"> Mute </button>
+    <button id="btncontrols" onclick="controls1()"> Controls </button><br><br>
+
+    <button id="btnload" onclick="load()"> Trocar música </button><br><br>
+
+    <input type="number" id="currentTime2" placeholder="Passar vídeo para..."> 
+    <button id="btncurrentTime" onclick="btncurrentTime()">Enviar</button><br><br>
+
+    <select id="velocidade">
+        <option value=" "> </option>
+        <option value="0.5">0.5</option>
+        <option value="1.0">1</option>
+        <option value="1.5">1.5</option>
+        <option value="2.0">2</option>
+    </select>
+    <button id="btnvelocidade" onclick="velocidade()">Enviar</button><br><br>
+
+    <button onclick="estadoaudio()">Ver estado do áudio</button>
+    <p id="statusAudio">O estado aparecerá aqui.</p>
+
+    <button onclick="seeking()">Ver se está buscando</button>
+    <p id="statusSeeking">O estado aparecerá aqui.</p>
+
+    <button onclick="duracao()">Ver duração</button>
+    <p id="duracaoAudio">A duração aparecerá aqui.</p>
+
+    <button onclick="fim()">Ver se terminou</button>
+    <p id="statusEnded">O estado aparecerá aqui.</p>
+
+
+    <script>
+
+        var a = document.getElementById("a1");
+
+        function play1() {
+            a.play();
+        }
+
+        function pause1() {
+            a.pause();
+        }
+
+        function mute1() {
+            a.muted = !a.muted;
+        }
+
+        function controls1() {
+            a.controls = !a.controls;
+        }
+
+        function load() {
+            a.src = 'audio2.mp3';
+            a.load();
+            a.play();
+        }
+
+        function btncurrentTime() {
+            var b = Number(document.getElementById("currentTime2").value);
+            a.currentTime = b;
+        }
+
+        function velocidade() {
+            var velocidade = parseFloat(document.getElementById("velocidade").value);
+            a.playbackRate = velocidade;
+        }
+
+        function btnestado() {
+            var velocidade = parseFloat(document.getElementById("velocidade").value);
+            a.playbackRate = velocidade;
+        }
+
+        function fim() {
+            const status = document.getElementById("statusEnded");
+
+            if (a.ended) {
+                status.textContent = "O áudio já terminou.";
+            } else {
+                status.textContent = "O áudio ainda não terminou.";
+            }
+        }
+
+        function duracao() {
+            const duracao = a.duration;
+            const p = document.getElementById("duracaoAudio");
+
+            if (isNaN(duracao)) {
+                p.textContent = "A duração ainda não está disponível.";
+            } else {
+                p.textContent = "Duração: " + duracao.toFixed(2) + " segundos";
+            }
+        }
+
+        function estadoaudio() {
+            const status = document.getElementById('statusAudio');
+            var ready = a.readyState;
+            let mensagem = '';
+
+            switch (ready) {
+                case 0:
+                mensagem = "Nenhum dado disponível ainda (HAVE_NOTHING).";
+                break;
+                case 1:
+                mensagem = "Apenas metadados disponíveis";
+                break;
+                case 2:
+                mensagem = "Dados do quadro atual disponíveis";
+                break;
+                case 3:
+                mensagem = "Dados suficientes para tocar parcialmente";
+                break;
+                case 4:
+                mensagem = "Dados suficientes para tocar até o fim";
+                break;
+                default:
+                mensagem = "Estado desconhecido.";
+            }
+
+            status.textContent = mensagem;
+        }
+
+        function seeking() {
+            const status2 = document.getElementById('statusSeeking');
+            if (a.seeking) status2.textContent = "O áudio está sendo buscado";
+            else status2.textContent = "O áudio não está sendo buscado";
+        }
+
+    </script>
+</body>
+</html>
